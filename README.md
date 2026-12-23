@@ -1,4 +1,4 @@
-# PWM4Phase
+# PWM3Phase
 
 This Modelica library is an extension to Modelica.Electrical.PowerConverters
 
