@@ -1,0 +1,60 @@
+within PWM3Phase.DCAC.Control;
+block FromSpacePhasorAddZero
+  "Convert space phasor to threephase with added zero system"
+  extends Modelica.Blocks.Interfaces.MIMO(final nin=2, final nout=m);
+  final parameter Integer m=3 "Number of phases";
+  import Modelica.Constants.small;
+  import Modelica.Constants.pi;
+  import Modelica.Electrical.Polyphase.Functions.symmetricOrientation;
+  import PWM3Phase.Types.Modification;
+  parameter Modification modification=Modification.None
+    "Modification of reference signal";
+protected
+  parameter Modelica.Units.SI.Angle ot[m]=symmetricOrientation(m)
+    "Orientation to construct inverse transformation matrix";
+  parameter Real IT[m, 2]={{+cos(-ot[k]),-sin(-ot[k])} for k in 1:m} "Inverse transformation matrix";
+  Real upk "Length of input space phasor";
+  Modelica.Units.SI.Angle phi "Angle of input space phasor";
+  Real y1[3] "Transformed input without modification";
+  Real k1 "Modification factor";
+  Real y0 "Zero system";
+equation
+  upk= sqrt(u[1]^2 + u[2]^2);
+  phi= if upk <= small then 0 else atan2(u[2], u[1]);
+  y1 =IT*u;
+  if modification == Modification.None then
+    k1=sqrt(3)/2;
+    y0=0;
+  elseif modification == Modification.Over then
+    k1=1;
+    y0=0;
+  elseif modification == Modification.Add3 then
+    k1=1;
+    y0=-upk*k1/6*cos(3*phi);
+  elseif modification == Modification.Flat then
+    k1=1;
+    y0=-upk*sqrt(3)/2*(1/(2*pi)*cos(3*phi) - 1/(60*pi)*cos(9*phi) + 1/(280*pi)*cos(15*phi));
+  else //modification==Modification.MinMax
+    k1=1;
+    y0=-k1*(min(y1) + max(y1))/2;
+  end if;
+  y=k1*y1 + fill(y0, m);
+  annotation (Documentation(info="<html>
+<p>
+Converts the space phasor at the input to threephase signals and adds a zero system:
+</p>
+<table>
+<tr><td>None  </td><td>...</td><td>nothing added, pure sine</td></tr>
+<tr><td>Over  </td><td>...</td><td>pure sine with oncreased amplitude, causes over-modulation</td></tr>
+<tr><td>Add3  </td><td>...</td><td>add a third harmonic</td></tr>
+<tr><td>Flat  </td><td>...</td><td>add harmonics 3,9,15 to achieve a 60&deg; flat top</td></tr>
+<tr><td>MinMax</td><td>...</td><td>add <code>(min(u1,u2,u3)+max(u1,u2,u3))/2</code></td></tr>
+</table>
+<p>
+The goal of all methods is to increase the base harmonic without increasing the maximum.
+</p>
+</html>"), Icon(graphics={Text(
+          extent={{-100,-110},{100,-130}},
+          textColor={0,0,255},
+          textString="%modification")}));
+end FromSpacePhasorAddZero;
