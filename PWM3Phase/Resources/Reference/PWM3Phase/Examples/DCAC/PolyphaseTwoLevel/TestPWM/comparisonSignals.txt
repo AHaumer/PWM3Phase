@@ -1,3 +1,5 @@
 Time
-inverter.IAAct
-dcpm.w
+h01V1.y_rms
+h01V2.y_rms
+thd1.y
+thd2.y

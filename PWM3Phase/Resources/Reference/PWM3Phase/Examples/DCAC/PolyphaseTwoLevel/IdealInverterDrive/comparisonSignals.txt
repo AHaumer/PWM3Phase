@@ -1,3 +1,6 @@
 Time
-inverter.IAAct
-dcpm.w
+speedSensor.w
+h01V.y_rms
+h01I.y_rms
+rmsV.y
+rmsI.y

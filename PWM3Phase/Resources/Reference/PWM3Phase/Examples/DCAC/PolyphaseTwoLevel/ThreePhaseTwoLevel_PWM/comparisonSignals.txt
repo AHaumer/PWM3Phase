@@ -1,3 +1,4 @@
 Time
-inverter.IAAct
-dcpm.w
+harmonic.y_rms
+toPolar.y[1]
+filter3phase[1].y

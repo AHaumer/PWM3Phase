@@ -1,5 +1,5 @@
 within PWM3Phase.Examples.DCAC.PolyphaseTwoLevel;
-model TestPWM "Test pwm result: rms of base harmonic"
+model TestPWM "Comparison of pulse width modulation methods"
   extends Modelica.Icons.Example;
   import Modelica.Constants.pi;
   import PWM3Phase.DCAC.Control.reduction;
@@ -14,8 +14,8 @@ model TestPWM "Test pwm result: rms of base harmonic"
   Real reductionFactor=
     if intersectivePWM.modification==Modification.None then sqrt(3)/2 elseif
        intersectivePWM.modification==Modification.Over then reduction(km)
-        else
-            1;
+           else
+              1;
   output Real ratio1=h01V1.y_rms/inverterData.V_nom
     "Back-calculated modulation factor SVPWM";
   output Real ratio2=h01V2.y_rms/inverterData.V_nom
@@ -164,5 +164,34 @@ equation
   annotation (experiment(
       StopTime=0.1,
       Interval=0.001,
-      Tolerance=1e-07));
+      Tolerance=1e-07), Documentation(info="<html>
+<p>
+A reference space vector (formed by the two components of the space phasor) is applied to a space vector pwm and an intersective pwm. 
+The resulting switching patterns are applied to three-phase twolevel bridges, fed by an ideal constant DC voltage.
+The resulting voltages with reference to midpoint of floating star connections are measured.
+</p>
+</p>
+The user has the choice between intersecctive pwm algorithms, compared to space vector pwm
+</p>
+<ul>
+<li>intersective pwm without modification</li>
+<li>intersective pwm with over-modulation</li>
+<li>intersective pwm with added 3<sup>rd</sup> harmonic</li>
+<li>intersective pwm with added harmonics 3,9,15 to achieve a 60&deg; flat top</li>
+<li>intersective pwm with added <code>(min(u1,u2,u3)+max(u1,u2,u3))/2</code></li>
+</ul>
+<p>
+Measurements:
+</p>
+<ul>
+<li><code>h01V1.y_rms</code> shows the root mean square of the base harmonic achieved by SVPWM.</li>
+<li><code>h01V2.y_rms</code> shows the root mean square of the base harmonic achieved by intersective PWM (and the choosen modification).</li>
+<li><code>thd1.y</code> shows the total harmonic distortion of the voltage achieved by SVPWM.</li>
+<li><code>thd2.y</code> shows the total harmonic distortion of the voltage achieved by intersective PWM (and the choosen modification).</li>
+</ul>
+<p>
+Note that the RMS of the SVPWM as well as the RMS of the intersective PWM (dependent on the choosen modification) are checked at the end of the simulation 
+against analytical results. In case of deviations, the simulation is asserted with an appropriate message.
+</p>
+</html>"));
 end TestPWM;
