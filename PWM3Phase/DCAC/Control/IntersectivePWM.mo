@@ -18,29 +18,28 @@ public
     annotation (Placement(transformation(extent={{100,50},{120,70}})));
   Modelica.Blocks.Interfaces.BooleanOutput fire_n[m] "Negative fire signal"
     annotation (Placement(transformation(extent={{100,-70},{120,-50}})));
-  FromSpacePhasorAddZero fromSpacePhasorAddZero(modification=modification)
+  FromSpacePhasorAddZero fromSpacePhasorAddZero(modification=modification, uMax=
+        uMax)
     annotation (Placement(transformation(extent={{-60,50},{-40,70}})));
   Modelica.Blocks.Sources.SawTooth sawTooth[m](
     each final nperiod=-1,
-    each final amplitude=2*uMax,
-    each final offset=-uMax,
+    each final amplitude=2,
+    each final offset=-1,
     each final period=1/f,
     final startTime={startTime - 1.5/f + (if refType == ReferenceType.Sawtooth1
-           then
-              0 else k)/m/f for k in 0:m - 1})
+         then 0 else k)/m/f for k in 0:m - 1})
       if (refType==ReferenceType.Sawtooth1 or refType==ReferenceType.Sawtooth3)
       annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
   Modelica.Blocks.Sources.Trapezoid trapezoid[m](
-    each final amplitude=2*uMax,
+    each final amplitude=2,
     each final width=0,
     each final nperiod=-1,
-    each final offset=-uMax,
+    each final offset=-1,
     each final rising=0.5/f,
     each final falling=0.5/f,
     each final period=1/f,
     final startTime={startTime - 1.25/f + (if refType == ReferenceType.Triangle1
-           then
-              0 else k)/m/f for k in 0:m - 1})
+         then 0 else k)/m/f for k in 0:m - 1})
       if (refType==ReferenceType.Triangle1 or refType==ReferenceType.Triangle3)
       annotation (Placement(transformation(extent={{-80,-40},{-60,-20}})));
   Modelica.Blocks.Logical.GreaterEqual greaterEqual[m]

@@ -9,6 +9,7 @@ block FromSpacePhasorAddZero
   import PWM3Phase.Types.Modification;
   parameter Modification modification=Modification.None
     "Modification of reference signal";
+  parameter Real uMax "Maximum amplitude of signal = half of DC voltage";
 protected
   parameter Modelica.Units.SI.Angle ot[m]=symmetricOrientation(m)
     "Orientation to construct inverse transformation matrix";
@@ -16,12 +17,15 @@ protected
   Real upk "Length of input space phasor";
   Modelica.Units.SI.Angle phi "Angle of input space phasor";
   Real y1[3] "Transformed input without modification";
+  Real yMax, yMin;
   Real k1 "Modification factor";
   Real y0 "Zero system";
 equation
-  upk= sqrt(u[1]^2 + u[2]^2);
+  upk= (sqrt(u[1]^2 + u[2]^2))/uMax;
   phi= if upk <= small then 0 else atan2(u[2], u[1]);
-  y1 =IT*u;
+  y1 =IT*u/uMax;
+  yMax=max(y1);
+  yMin=min(y1);
   if modification == Modification.None then
     k1=sqrt(3)/2;
     y0=0;
@@ -36,7 +40,7 @@ equation
     y0=-upk*sqrt(3)/2*(1/(2*pi)*cos(3*phi) - 1/(60*pi)*cos(9*phi) + 1/(280*pi)*cos(15*phi));
   else //modification==Modification.MinMax
     k1=1;
-    y0=-k1*(min(y1) + max(y1))/2;
+    y0=-k1*(yMin + yMax)/2;
   end if;
   y=k1*y1 + fill(y0, m);
   annotation (Documentation(info="<html>

@@ -13,9 +13,7 @@ model TestPWM "Comparison of pulse width modulation methods"
   SI.Voltage vRef[3]=intersectivePWM.fromSpacePhasorAddZero.y "Modified reference voltages";
   Real reductionFactor=
     if intersectivePWM.modification==Modification.None then sqrt(3)/2 elseif
-       intersectivePWM.modification==Modification.Over then reduction(km)
-           else
-              1;
+    intersectivePWM.modification==Modification.Over then reduction(km) else 1;
   output Real ratio1=h01V1.y_rms/inverterData.V_nom
     "Back-calculated modulation factor SVPWM";
   output Real ratio2=h01V2.y_rms/inverterData.V_nom
