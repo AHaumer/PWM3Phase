@@ -27,7 +27,8 @@ public
     each final offset=-1,
     each final period=1/f,
     final startTime={startTime - 1.5/f + (if refType == ReferenceType.Sawtooth1
-         then 0 else k)/m/f for k in 0:m - 1})
+          then
+              0 else k)/m/f for k in 0:m - 1})
       if (refType==ReferenceType.Sawtooth1 or refType==ReferenceType.Sawtooth3)
       annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
   Modelica.Blocks.Sources.Trapezoid trapezoid[m](
@@ -39,7 +40,8 @@ public
     each final falling=0.5/f,
     each final period=1/f,
     final startTime={startTime - 1.25/f + (if refType == ReferenceType.Triangle1
-         then 0 else k)/m/f for k in 0:m - 1})
+          then
+              0 else k)/m/f for k in 0:m - 1})
       if (refType==ReferenceType.Triangle1 or refType==ReferenceType.Triangle3)
       annotation (Placement(transformation(extent={{-80,-40},{-60,-20}})));
   Modelica.Blocks.Logical.GreaterEqual greaterEqual[m]
@@ -48,7 +50,7 @@ public
     annotation (Placement(transformation(extent={{72,-70},{92,-50}})));
   Modelica.Blocks.Logical.Switch switch1[m]
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
-  Modelica.Blocks.Sources.Constant const[m](each k=-2*uMax)
+  Modelica.Blocks.Sources.Constant const[m](each k=-2)
     annotation (Placement(
         transformation(
         extent={{-10,-10},{10,10}},
