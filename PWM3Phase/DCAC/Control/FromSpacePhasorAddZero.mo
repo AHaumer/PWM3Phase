@@ -15,9 +15,10 @@ protected
     "Orientation to construct inverse transformation matrix";
   parameter Real IT[m, 2]={{+cos(-ot[k]),-sin(-ot[k])} for k in 1:m}
     "Inverse transformation matrix";
-  parameter SI.Angle gamma=if modification==Modification.DPWM0 then -pi/6
-     elseif
-           modification==Modification.DPWM2 then +pi/6 else 0 "Aux. rotation angle";
+  parameter SI.Angle gamma=if modification==Modification.DPWM0 then +pi/6
+       elseif
+            modification==Modification.DPWM2 then -pi/6 else 0
+    "Aux. rotation angle";
   parameter Real rot[2, 2]={{+cos(gamma),-sin(gamma)},{+sin(gamma),+cos(gamma)}}
     "Auxiliary rotation matrix";
   Real upk "Length of input space phasor";
@@ -48,10 +49,16 @@ equation
     y0=-1 - yMin;
   elseif modification==Modification.DPWMmax then
     y0= 1 - yMax;
+    /*
+  elseif mode == DPWM_Mode.DPWM3 then
+    u0 = if (u_max + u_min) >= 0.0 then (-1.0 - u_min) else (1.0 - u_max);
+  else
+    u0 = if (max(u_aux) + min(u_aux)) >= 0.0 then (1.0 - u_max) else (-1.0 - u_min);
+    */
   elseif modification==Modification.DPWM3 then
-    y0=if (max(yAux) + min(yAux))>=0. then (+1. - yMax) else (-1. - yMin);
-  else//if modification==Modification.{DPWM1, DPWM2, DPWM3} then
     y0=if (max(yAux) + min(yAux))>=0. then (-1. - yMin) else (+1. - yMax);
+  else//if modification==Modification.{DPWM0, DPWM1, DPWM2} then
+    y0=if (max(yAux) + min(yAux))>=0. then (+1. - yMax) else (-1. - yMin);
   end if;
   y=k1*y1 + fill(y0, m);
   annotation (Documentation(info="<html>

@@ -4,7 +4,7 @@ extends Modelica.Icons.ReleaseNotes;
 
 annotation (Documentation(info="<html>
 
-<h5>Version 1.1.0, 2026-xx-xx</h5>
+<h5>Version 1.1.0, 2026-12-27</h5>
 <ul>
 <li>Implemented DPWM-methods</li>
 </ul>

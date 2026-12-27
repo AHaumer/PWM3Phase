@@ -17,67 +17,67 @@ model TestPWM "Comparison of pulse width modulation methods"
     km=km,
     inverterData=inverterData)
     annotation (Placement(transformation(extent={{-10,70},{10,90}})));
-  Utilities.IntersectiveBlock intersectiveBlock01(
+  Utilities.IntersectiveBlock intersectiveNone(
     fRef=fRef,
     km=km,
     modification=PWM3Phase.Types.Modification.None,
     inverterData=inverterData)
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
-  Utilities.IntersectiveBlock intersectiveBlock02(
+  Utilities.IntersectiveBlock intersectiveOver(
     fRef=fRef,
     km=km,
     modification=PWM3Phase.Types.Modification.Over,
     inverterData=inverterData)
     annotation (Placement(transformation(extent={{-10,10},{10,30}})));
-  Utilities.IntersectiveBlock intersectiveBlock03(
+  Utilities.IntersectiveBlock intersectiveAdd3(
     fRef=fRef,
     km=km,
     modification=PWM3Phase.Types.Modification.Add3,
     inverterData=inverterData)
     annotation (Placement(transformation(extent={{-10,-20},{10,0}})));
-  Utilities.IntersectiveBlock intersectiveBlock04(
+  Utilities.IntersectiveBlock intersectiveFlat(
     fRef=fRef,
     km=km,
     modification=PWM3Phase.Types.Modification.Flat,
     inverterData=inverterData)
     annotation (Placement(transformation(extent={{-10,-50},{10,-30}})));
-  Utilities.IntersectiveBlock intersectiveBlock05(
+  Utilities.IntersectiveBlock intersectiveMinMax(
     fRef=fRef,
     km=km,
     modification=PWM3Phase.Types.Modification.MinMax,
     inverterData=inverterData)
     annotation (Placement(transformation(extent={{-10,-80},{10,-60}})));
-  Utilities.IntersectiveBlock intersectiveBlock06(
+  Utilities.IntersectiveBlock intersectiveDPWM0(
     fRef=fRef,
     km=km,
     modification=PWM3Phase.Types.Modification.DPWM0,
     inverterData=inverterData)
     annotation (Placement(transformation(extent={{50,60},{70,80}})));
-  Utilities.IntersectiveBlock intersectiveBlock07(
+  Utilities.IntersectiveBlock intersectiveDPWM1(
     fRef=fRef,
     km=km,
     modification=PWM3Phase.Types.Modification.DPWM1,
     inverterData=inverterData)
     annotation (Placement(transformation(extent={{50,30},{70,50}})));
-  Utilities.IntersectiveBlock intersectiveBlock08(
+  Utilities.IntersectiveBlock intersectiveDPWM2(
     fRef=fRef,
     km=km,
     modification=PWM3Phase.Types.Modification.DPWM2,
     inverterData=inverterData)
     annotation (Placement(transformation(extent={{50,0},{70,20}})));
-  Utilities.IntersectiveBlock intersectiveBlock09(
+  Utilities.IntersectiveBlock intersectiveDPWM3(
     fRef=fRef,
     km=km,
     modification=PWM3Phase.Types.Modification.DPWM3,
     inverterData=inverterData)
     annotation (Placement(transformation(extent={{50,-30},{70,-10}})));
-  Utilities.IntersectiveBlock intersectiveBlock10(
+  Utilities.IntersectiveBlock intersectiveDPWMmin(
     fRef=fRef,
     km=km,
     modification=PWM3Phase.Types.Modification.DPWMmin,
     inverterData=inverterData)
     annotation (Placement(transformation(extent={{50,-60},{70,-40}})));
-  Utilities.IntersectiveBlock intersectiveBlock11(
+  Utilities.IntersectiveBlock intersectiveDPWMmax(
     fRef=fRef,
     km=km,
     modification=PWM3Phase.Types.Modification.DPWMmax,
@@ -90,27 +90,27 @@ equation
           {-60,-6},{-52,-6}}, color={0,0,127}));
   connect(multiplex2.y, svpwmBlock.u) annotation (Line(points={{-29,0},{-20,0},{
           -20,80},{-12,80}}, color={0,0,127}));
-  connect(multiplex2.y, intersectiveBlock01.u) annotation (Line(points={{-29,0},
-          {-20,0},{-20,50},{-12,50}}, color={0,0,127}));
-  connect(multiplex2.y, intersectiveBlock02.u) annotation (Line(points={{-29,0},
-          {-20,0},{-20,20},{-12,20}}, color={0,0,127}));
-  connect(multiplex2.y, intersectiveBlock03.u) annotation (Line(points={{-29,0},
-          {-20,0},{-20,-10},{-12,-10}}, color={0,0,127}));
-  connect(multiplex2.y, intersectiveBlock04.u) annotation (Line(points={{-29,0},
-          {-20,0},{-20,-40},{-12,-40}}, color={0,0,127}));
-  connect(multiplex2.y, intersectiveBlock05.u) annotation (Line(points={{-29,0},
+  connect(multiplex2.y, intersectiveNone.u) annotation (Line(points={{-29,0},{-20,
+          0},{-20,50},{-12,50}}, color={0,0,127}));
+  connect(multiplex2.y, intersectiveOver.u) annotation (Line(points={{-29,0},{-20,
+          0},{-20,20},{-12,20}}, color={0,0,127}));
+  connect(multiplex2.y, intersectiveAdd3.u) annotation (Line(points={{-29,0},{-20,
+          0},{-20,-10},{-12,-10}}, color={0,0,127}));
+  connect(multiplex2.y, intersectiveFlat.u) annotation (Line(points={{-29,0},{-20,
+          0},{-20,-40},{-12,-40}}, color={0,0,127}));
+  connect(multiplex2.y, intersectiveMinMax.u) annotation (Line(points={{-29,0},
           {-20,0},{-20,-70},{-12,-70}}, color={0,0,127}));
-  connect(multiplex2.y, intersectiveBlock06.u) annotation (Line(points={{-29,0},
-          {-20,0},{-20,-90},{40,-90},{40,70},{48,70}}, color={0,0,127}));
-  connect(multiplex2.y, intersectiveBlock07.u) annotation (Line(points={{-29,0},
-          {-20,0},{-20,-90},{40,-90},{40,40},{48,40}}, color={0,0,127}));
-  connect(multiplex2.y, intersectiveBlock08.u) annotation (Line(points={{-29,0},
-          {-20,0},{-20,-90},{40,-90},{40,10},{48,10}}, color={0,0,127}));
-  connect(multiplex2.y, intersectiveBlock09.u) annotation (Line(points={{-29,0},
-          {-20,0},{-20,-90},{40,-90},{40,-20},{48,-20}}, color={0,0,127}));
-  connect(multiplex2.y, intersectiveBlock10.u) annotation (Line(points={{-29,0},
+  connect(multiplex2.y, intersectiveDPWM0.u) annotation (Line(points={{-29,0},{
+          -20,0},{-20,-90},{40,-90},{40,70},{48,70}}, color={0,0,127}));
+  connect(multiplex2.y, intersectiveDPWM1.u) annotation (Line(points={{-29,0},{
+          -20,0},{-20,-90},{40,-90},{40,40},{48,40}}, color={0,0,127}));
+  connect(multiplex2.y, intersectiveDPWM2.u) annotation (Line(points={{-29,0},{
+          -20,0},{-20,-90},{40,-90},{40,10},{48,10}}, color={0,0,127}));
+  connect(multiplex2.y, intersectiveDPWM3.u) annotation (Line(points={{-29,0},{
+          -20,0},{-20,-90},{40,-90},{40,-20},{48,-20}}, color={0,0,127}));
+  connect(multiplex2.y,intersectiveDPWMmin .u) annotation (Line(points={{-29,0},
           {-20,0},{-20,-90},{40,-90},{40,-50},{48,-50}}, color={0,0,127}));
-  connect(multiplex2.y, intersectiveBlock11.u) annotation (Line(points={{-29,0},
+  connect(multiplex2.y,intersectiveDPWMmax .u) annotation (Line(points={{-29,0},
           {-20,0},{-20,-90},{40,-90},{40,-80},{48,-80}}, color={0,0,127}));
   annotation (experiment(
       StopTime=0.1,
