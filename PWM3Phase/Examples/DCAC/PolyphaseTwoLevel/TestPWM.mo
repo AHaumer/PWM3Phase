@@ -74,7 +74,7 @@ model TestPWM "Comparison of pulse width modulation methods"
   PWM3Phase.DCAC.Control.IntersectivePWM       intersectivePWM(
     uMax=inverterData.V_DC/2,
     f=inverterData.f_sw,
-    modification=PWM3Phase.Types.Modification.MinMax)
+    modification=PWM3Phase.Types.Modification.DPWMmax)
                          annotation (Placement(transformation(
         extent={{-10,10},{10,-10}},
         rotation=270,
@@ -177,6 +177,9 @@ The user has the choice between intersecctive pwm algorithms, compared to space 
 <li>intersective pwm with added 3<sup>rd</sup> harmonic</li>
 <li>intersective pwm with added harmonics 3,9,15 to achieve a 60&deg; flat top</li>
 <li>intersective pwm with added <code>(min(u1,u2,u3)+max(u1,u2,u3))/2</code></li>
+<li>discontinuous pwm xxx</li>
+<li>discontinuous pwm clamped to lower rail</li>
+<li>discontinuous pwm clamped to upper rail</li>
 </ul>
 <p>
 Measurements:

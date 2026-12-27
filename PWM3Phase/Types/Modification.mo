@@ -4,5 +4,11 @@ type Modification = enumeration(
   Over "Over-modulation",
   Add3 "Add 3rd harmonic",
   Flat "Flat top 60 deg",
-  MinMax "Min and Max")
+  MinMax "SV (Min+Max)",
+  DPWM0 "-30° cap.",
+  DPWM1 "  0° ohm.",
+  DPWM2 "+30° ind.",
+  DPWM3 "mid. phase",
+  DPWMmin "120° lower",
+  DPWMmax "120° upper")
   "Enumeration defining the modification of the reference signal";

@@ -6,7 +6,7 @@ annotation (Documentation(info="<html>
 
 <h5>Version 1.1.0, 2026-xx-xx</h5>
 <ul>
-<li>Prepared for DPWM</li>
+<li>Implemented DPWM-methods</li>
 </ul>
 
 <h5>Version 1.0.0, 2026-12-23</h5>
