@@ -16,7 +16,7 @@ protected
   parameter Real IT[m, 2]={{+cos(-ot[k]),-sin(-ot[k])} for k in 1:m}
     "Inverse transformation matrix";
   parameter SI.Angle gamma=if modification==Modification.DPWM0 then -pi/6
-       elseif
+     elseif
            modification==Modification.DPWM2 then +pi/6 else 0 "Auxiliary rotation angle";
   parameter Real rot[2, 2]={{+cos(gamma),-sin(gamma)},{+sin(gamma),+cos(gamma)}}
     "Auxiliary rotation matrix";
@@ -64,9 +64,12 @@ Converts the space phasor at the input to threephase signals and adds a zero sys
 <tr><td>Add3   </td><td>...</td><td>add a third harmonic</td></tr>
 <tr><td>Flat   </td><td>...</td><td>add harmonics 3,9,15 to achieve a 60&deg; flat top</td></tr>
 <tr><td>MinMax </td><td>...</td><td>add <code>(min(u1,u2,u3)+max(u1,u2,u3))/2</code></td></tr>
-<tr><td>DPWMx  </td><td>...</td><td>discontinuous pwm xxx</td></tr>
-<tr><td>DPWMmin</td><td>...</td><td>discontinuous pwm clamped to lower rail</td></tr>
-<tr><td>DPWMmax</td><td>...</td><td>discontinuous pwm clamped to upper rail</td></tr>
+<tr><td>DPWM0  </td><td>...</td><td>discontinuous pwm clamps 60&deg; -30&deg; shifted</td></tr>
+<tr><td>DPWM1  </td><td>...</td><td>discontinuous pwm clamps 60&deg; at peak</td></tr>
+<tr><td>DPWM2  </td><td>...</td><td>discontinuous pwm clamps 60&deg; +30&deg; shifted</td></tr>
+<tr><td>DPWM3  </td><td>...</td><td>discontinuous pwm clamps 30&deg; x4</td></tr>
+<tr><td>DPWMmin</td><td>...</td><td>discontinuous pwm clamps 120&deg; to lower rail</td></tr>
+<tr><td>DPWMmax</td><td>...</td><td>discontinuous pwm clamps 120&deg; to upper rail</td></tr>
 </table>
 <p>
 The goal of all methods is to increase the base harmonic without increasing the maximum.

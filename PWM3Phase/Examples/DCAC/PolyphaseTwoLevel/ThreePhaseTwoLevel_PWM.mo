@@ -121,9 +121,12 @@ The user has the choice between pwm algorithms:
 <li>intersective pwm with added 3<sup>rd</sup> harmonic</li>
 <li>intersective pwm with added harmonics 3,9,15 to achieve a 60&deg; flat top</li>
 <li>intersective pwm with added <code>(min(u1,u2,u3)+max(u1,u2,u3))/2</code></li>
-<li>discontinuous pwm xxx</li>
-<li>discontinuous pwm clamped to lower rail</li>
-<li>discontinuous pwm clamped to upper rail</li>
+<li>DPWM0   discontinuous pwm clamps 60&deg; -30&deg; shifted</li>
+<li>DPWM1   discontinuous pwm clamps 60&deg; at peak</li>
+<li>DPWM2   discontinuous pwm clamps 60&deg; +30&deg; shifted</li>
+<li>DPWM3   discontinuous pwm clamps 30&deg; x4</li>
+<li>DPWMmin discontinuous pwm clamps 120&deg; to lower rail</li>
+<li>DPWMmax discontinuous pwm clamps 120&deg; to upper rail</li>
 </ul>
 <p>
 Measurements:
