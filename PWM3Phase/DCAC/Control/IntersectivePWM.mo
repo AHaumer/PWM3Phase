@@ -19,16 +19,15 @@ public
     annotation (Placement(transformation(extent={{100,50},{120,70}})));
   Modelica.Blocks.Interfaces.BooleanOutput fire_n[m] "Negative fire signal"
     annotation (Placement(transformation(extent={{100,-70},{120,-50}})));
-  FromSpacePhasorAddZero fromSpacePhasorAddZero(modification=modification, uMax=
-        uMax)
-    annotation (Placement(transformation(extent={{-60,50},{-40,70}})));
+  FromSpacePhasorAddZero fromSpacePhasorAddZero(modification=modification, uMax=uMax)
+    annotation (Placement(transformation(extent={{-20,50},{0,70}})));
   Modelica.Blocks.Sources.SawTooth sawTooth[m](
     each final nperiod=-1,
     each final amplitude=2,
     each final offset=-1,
     each final period=1/f,
     final startTime={startTime - 1.5/f + (if refType == ReferenceType.Sawtooth1
-              then
+                then
               0 else k)/m/f for k in 0:m - 1})
       if (refType==ReferenceType.Sawtooth1 or refType==ReferenceType.Sawtooth3)
       annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
@@ -41,7 +40,7 @@ public
     each final falling=0.5/f,
     each final period=1/f,
     final startTime={startTime - 1.25/f + (if refType == ReferenceType.Triangle1
-              then
+                then
               0 else k)/m/f for k in 0:m - 1})
       if (refType==ReferenceType.Triangle1 or refType==ReferenceType.Triangle3)
       annotation (Placement(transformation(extent={{-80,-40},{-60,-20}})));
@@ -61,9 +60,9 @@ public
     annotation (Placement(transformation(extent={{-100,-70},{-80,-50}})));
   Modelica.Blocks.Routing.BooleanReplicator booleanReplicator(nout=m)
     annotation (Placement(transformation(extent={{-70,-70},{-50,-50}})));
+  SpacePhasorLimiter spacePhasorLimiter(uMax=uMax)
+    annotation (Placement(transformation(extent={{-60,50},{-40,70}})));
 equation
-  connect(u, fromSpacePhasorAddZero.u) annotation (Line(points={{-120,0},{-90,0},
-          {-90,60},{-62,60}}, color={0,0,127}));
   connect(greaterEqual.y, fire_p)
     annotation (Line(points={{51,60},{110,60}}, color={255,0,255}));
   connect(negation.y, fire_n)
@@ -83,7 +82,11 @@ equation
   connect(booleanExpression.y, booleanReplicator.u)
     annotation (Line(points={{-79,-60},{-72,-60}}, color={255,0,255}));
   connect(fromSpacePhasorAddZero.y, greaterEqual.u1)
-    annotation (Line(points={{-39,60},{28,60}}, color={0,0,127}));
+    annotation (Line(points={{1,60},{28,60}},   color={0,0,127}));
+  connect(spacePhasorLimiter.y, fromSpacePhasorAddZero.u)
+    annotation (Line(points={{-39,60},{-22,60}}, color={0,0,127}));
+  connect(u, spacePhasorLimiter.u) annotation (Line(points={{-120,0},{-90,0},{
+          -90,60},{-62,60}}, color={0,0,127}));
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Line(
           points={{-60,0},{-51.6,34.2},{-46.1,53.1},{-41.3,66.4},{-37.1,74.6},{-32.9,

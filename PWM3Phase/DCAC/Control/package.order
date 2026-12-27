@@ -3,3 +3,4 @@ IntersectivePWM
 SVPWM
 reduction
 FromSpacePhasorAddZero
+SpacePhasorLimiter
