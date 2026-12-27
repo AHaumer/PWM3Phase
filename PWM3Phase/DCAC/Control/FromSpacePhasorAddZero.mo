@@ -17,7 +17,7 @@ protected
     "Inverse transformation matrix";
   parameter SI.Angle gamma=if modification==Modification.DPWM0 then -pi/6
      elseif
-           modification==Modification.DPWM2 then +pi/6 else 0 "Auxiliary rotation angle";
+           modification==Modification.DPWM2 then +pi/6 else 0 "Aux. rotation angle";
   parameter Real rot[2, 2]={{+cos(gamma),-sin(gamma)},{+sin(gamma),+cos(gamma)}}
     "Auxiliary rotation matrix";
   Real upk "Length of input space phasor";
@@ -30,9 +30,9 @@ equation
   upk= (sqrt(u[1]^2 + u[2]^2))/uMax;
   phi= if upk <= small then 0 else atan2(u[2], u[1]);
   y1 =IT*u/uMax;
+  yMax=max(y1);
+  yMin=min(y1);
   yAux=IT*(rot*u)/uMax;
-  yMax=max(yAux);
-  yMin=min(yAux);
   k1=if modification == Modification.None then sqrt(3)/2 else 1;
   if modification == Modification.None then
     y0=0;
@@ -49,9 +49,9 @@ equation
   elseif modification==Modification.DPWMmax then
     y0= 1 - yMax;
   elseif modification==Modification.DPWM3 then
-    y0=0;
+    y0=if (max(yAux) + min(yAux))>=0. then (+1. - yMax) else (-1. - yMin);
   else//if modification==Modification.{DPWM1, DPWM2, DPWM3} then
-    y0=0;
+    y0=if (max(yAux) + min(yAux))>=0. then (-1. - yMin) else (+1. - yMax);
   end if;
   y=k1*y1 + fill(y0, m);
   annotation (Documentation(info="<html>
