@@ -1,0 +1,106 @@
+within PWM3Phase.Examples.DCAC.PolyphaseTwoLevel;
+model TestDPWM "Comparison of pulse width modulation methods"
+  extends Modelica.Icons.Example;
+  parameter ParameterRecords.InverterData inverterData
+    annotation (Placement(transformation(extent={{-90,60},{-70,80}})));
+  parameter Modelica.Units.SI.Frequency fRef=50 "Reference frequency";
+  parameter Real km(min=0, max=1)=1.0 "Modulation factor";
+  parameter Modelica.Units.SI.Voltage VRef=km*inverterData.V_nom "Reference voltage";
+  Modelica.Blocks.Sources.Cosine cosine(amplitude=sqrt(2)*VRef, f=fRef)
+    annotation (Placement(transformation(extent={{-90,10},{-70,30}})));
+  Modelica.Blocks.Sources.Sine sine(amplitude=sqrt(2)*VRef, f=fRef)
+    annotation (Placement(transformation(extent={{-90,-30},{-70,-10}})));
+  Modelica.Blocks.Routing.Multiplex2 multiplex2
+    annotation (Placement(transformation(extent={{-50,-10},{-30,10}})));
+  Utilities.SvpwmBlock svpwmBlock(
+    fRef=fRef,
+    km=km,
+    inverterData=inverterData)
+    annotation (Placement(transformation(extent={{-10,80},{10,100}})));
+  Utilities.IntersectiveBlock intersectiveDPWM0(
+    fRef=fRef,
+    km=km,
+    modification=PWM3Phase.Types.Modification.DPWM0,
+    inverterData=inverterData)
+    annotation (Placement(transformation(extent={{-10,50},{10,70}})));
+  Utilities.IntersectiveBlock intersectiveDPWM1(
+    fRef=fRef,
+    km=km,
+    modification=PWM3Phase.Types.Modification.DPWM1,
+    inverterData=inverterData)
+    annotation (Placement(transformation(extent={{-10,20},{10,40}})));
+  Utilities.IntersectiveBlock intersectiveDPWM2(
+    fRef=fRef,
+    km=km,
+    modification=PWM3Phase.Types.Modification.DPWM2,
+    inverterData=inverterData)
+    annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
+  Utilities.IntersectiveBlock intersectiveDPWM3(
+    fRef=fRef,
+    km=km,
+    modification=PWM3Phase.Types.Modification.DPWM3,
+    inverterData=inverterData)
+    annotation (Placement(transformation(extent={{-10,-40},{10,-20}})));
+  Utilities.IntersectiveBlock intersectiveDPWMmin(
+    fRef=fRef,
+    km=km,
+    modification=PWM3Phase.Types.Modification.DPWMmin,
+    inverterData=inverterData)
+    annotation (Placement(transformation(extent={{-10,-70},{10,-50}})));
+  Utilities.IntersectiveBlock intersectiveDPWMmax(
+    fRef=fRef,
+    km=km,
+    modification=PWM3Phase.Types.Modification.DPWMmax,
+    inverterData=inverterData)
+    annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
+equation
+  connect(cosine.y, multiplex2.u1[1]) annotation (Line(points={{-69,20},{-60,20},
+          {-60,6},{-52,6}}, color={0,0,127}));
+  connect(sine.y, multiplex2.u2[1]) annotation (Line(points={{-69,-20},{-60,-20},
+          {-60,-6},{-52,-6}}, color={0,0,127}));
+  connect(multiplex2.y, svpwmBlock.u) annotation (Line(points={{-29,0},{-20,0},
+          {-20,90},{-12,90}},color={0,0,127}));
+  connect(multiplex2.y, intersectiveDPWM0.u) annotation (Line(points={{-29,0},{
+          -20,0},{-20,60},{-12,60}},                  color={0,0,127}));
+  connect(multiplex2.y, intersectiveDPWM1.u) annotation (Line(points={{-29,0},{
+          -20,0},{-20,30},{-12,30}},                  color={0,0,127}));
+  connect(multiplex2.y, intersectiveDPWM2.u) annotation (Line(points={{-29,0},{
+          -12,0}},                                    color={0,0,127}));
+  connect(multiplex2.y, intersectiveDPWM3.u) annotation (Line(points={{-29,0},{
+          -20,0},{-20,-30},{-12,-30}},                  color={0,0,127}));
+  connect(multiplex2.y,intersectiveDPWMmin .u) annotation (Line(points={{-29,0},
+          {-20,0},{-20,-60},{-12,-60}},                  color={0,0,127}));
+  connect(multiplex2.y,intersectiveDPWMmax .u) annotation (Line(points={{-29,0},
+          {-20,0},{-20,-90},{-12,-90}},                  color={0,0,127}));
+  annotation (experiment(
+      StopTime=0.1,
+      Interval=0.001,
+      Tolerance=1e-07), Documentation(info="<html>
+<p>
+A reference space vector (formed by the two components of the space phasor) is applied to a space vector pwm and the intersective pwm methods. 
+The resulting switching patterns are applied to three-phase twolevel bridges, fed by an ideal constant DC voltage.
+The resulting voltages with reference to midpoint of floating star connections are measured.
+</p>
+</p>
+The user has the choice between intersecctive pwm algorithms, compared to space vector pwm
+</p>
+<ul>
+<li>intersective pwm without modification</li>
+<li>intersective pwm with over-modulation</li>
+<li>intersective pwm with added 3<sup>rd</sup> harmonic</li>
+<li>intersective pwm with added harmonics 3,9,15 to achieve a 60&deg; flat top</li>
+<li>intersective pwm with added <code>(min(u1,u2,u3)+max(u1,u2,u3))/2</code></li>
+<li>DPWM0   discontinuous pwm clamps 60&deg; -30&deg; shifted</li>
+<li>DPWM1   discontinuous pwm clamps 60&deg; at peak</li>
+<li>DPWM2   discontinuous pwm clamps 60&deg; +30&deg; shifted</li>
+<li>DPWM3   discontinuous pwm clamps 30&deg; x4</li>
+<li>DPWMmin discontinuous pwm clamps 120&deg; to lower rail</li>
+<li>DPWMmax discontinuous pwm clamps 120&deg; to upper rail</li>
+</ul>
+<p>
+<p>
+Note that the RMS of the SVPWM as well as the RMS of the intersective PWM (dependent on the choosen modification) are checked at the end of the simulation 
+against analytical results. In case of deviations, the simulation is asserted with an appropriate message.
+</p>
+</html>"));
+end TestDPWM;

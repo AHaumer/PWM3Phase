@@ -16,7 +16,7 @@ protected
   parameter Real IT[m, 2]={{+cos(-ot[k]),-sin(-ot[k])} for k in 1:m}
     "Inverse transformation matrix";
   parameter SI.Angle gamma=if modification==Modification.DPWM0 then +pi/6
-       elseif
+        elseif
             modification==Modification.DPWM2 then -pi/6 else 0
     "Aux. rotation angle";
   parameter Real rot[2, 2]={{+cos(gamma),-sin(gamma)},{+sin(gamma),+cos(gamma)}}

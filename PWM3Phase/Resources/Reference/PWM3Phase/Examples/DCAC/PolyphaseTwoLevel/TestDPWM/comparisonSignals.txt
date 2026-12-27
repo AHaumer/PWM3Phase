@@ -1,0 +1,14 @@
+Time
+svpwmBlock.h01Vrms
+intersectiveDPWM0.h01Vrms
+intersectiveDPWM0.vRef[1]
+intersectiveDPWM1.h01Vrms
+intersectiveDPWM1.vRef[1]
+intersectiveDPWM2.h01Vrms
+intersectiveDPWM2.vRef[1]
+intersectiveDPWM3.h01Vrms
+intersectiveDPWM3.vRef[1]
+intersectiveDPWMmin.h01Vrms
+intersectiveDPWMmin.vRef[1]
+intersectiveDPWMmax.h01Vrms
+intersectiveDPWMmax.vRef[1]

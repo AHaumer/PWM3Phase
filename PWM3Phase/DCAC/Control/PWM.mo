@@ -31,6 +31,7 @@ block PWM "Pulse width modulation"
     f=f,
     startTime=startTime,
     uMax=uMax,
+    modification=modification,
     refType=refType) if pwmType == PWMType.Intersective
     annotation (Placement(transformation(extent={{-10,-50},{10,-30}})));
 equation

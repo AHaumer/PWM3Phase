@@ -49,8 +49,7 @@ model SvpwmBlock "Inverter with space vector PWM"
         extent={{-10,-10},{10,10}},
         rotation=0,
         origin={30,-50})));
-  PWM3Phase.DCAC.Control.SVPWM           svPWM(
-    uMax=inverterData.V_DC/2,
+  PWM3Phase.DCAC.Control.SVPWM           svPWM(uMax=2/3*inverterData.V_DC,
     f=inverterData.f_sw)
     annotation (Placement(transformation(
         extent={{-40,-10},{-20,10}},
